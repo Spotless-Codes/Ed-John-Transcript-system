@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Admin Dashboard — Transcript System</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <strong>Ed John Institute</strong> — Transcript System
+      </div>
+      <div id="userArea"></div>
+    </div>
+  </div>
+
+  <main class="container admin-grid">
+    <aside class="sidebar card">
+      <nav id="menu">
+        <button class="nav-btn active" data-tab="dashboard">Dashboard</button>
+        <button class="nav-btn" data-tab="students">Students</button>
+        <button class="nav-btn" data-tab="courses">Courses</button>
+        <button class="nav-btn" data-tab="grades">Grades</button>
+        <button class="nav-btn" data-tab="requests">Requests</button>
+        <button class="nav-btn" data-tab="generate">Generate</button>
+      </nav>
+    </aside>
+
+    <section id="content" class="card content-area">
+      <!-- Dashboard -->
+      <div id="tab-dashboard" class="tab">
+        <h2>Dashboard</h2>
+        <div id="dashboardStats" class="stats-grid">
+          <div class="stat card">Loading...</div>
+          <div class="stat card">Loading...</div>
+          <div class="stat card">Loading...</div>
+        </div>
+        <h3>Recent Audit Actions</h3>
+        <div id="auditList">Loading...</div>
+      </div>
+
+      <!-- Students -->
+      <div id="tab-students" class="tab hidden">
+        <h2>Students</h2>
+        <form id="studentForm" class="form-inline">
+          <input id="matric" placeholder="Matric No" required />
+          <input id="sname" placeholder="Full name" required />
+          <input id="program" placeholder="Program" />
+          <button id="createStudent" class="btn">Create</button>
+        </form>
+        <div id="studentsList">Loading...</div>
+      </div>
+
+      <!-- Courses -->
+      <div id="tab-courses" class="tab hidden">
+        <h2>Courses</h2>
+        <form id="courseForm" class="form-inline">
+          <input id="courseCode" placeholder="Code e.g. MTH101" required />
+          <input id="courseTitle" placeholder="Title" required />
+          <input id="courseUnit" placeholder="Unit (3)" type="number" min="0" />
+          <button id="createCourse" class="btn">Create</button>
+        </form>
+        <div id="coursesList">Loading...</div>
+      </div>
+
+      <!-- Grades -->
+<div id="tab-grades" class="tab hidden">
+  <h2>Enter Grades</h2>
+  <form id="gradeForm" class="card">
+    <label for="gStudentId">Select Student:</label>
+    <select id="gStudentId" required></select>
+
+    <label for="gCourseId">Select Course:</label>
+    <select id="gCourseId" required></select>
+
+    <label for="gSession">Session:</label>
+    <input type="text" id="gSession" placeholder="e.g. 2024/2025" required />
+
+    <label for="gScore">Score:</label>
+    <input type="number" id="gScore" min="0" max="100" required />
+
+    <button type="submit" class="btn">Save Grade</button>
+
+    <button class="btn" onclick="loadGradesForStudent('${s._id}')">View Grades</button>
+
+  </form>
+  <div id="studentGrades"></div>
+
+</div>
+
+
+      <!-- Requests -->
+      <div id="tab-requests" class="tab hidden">
+        <h2>Transcript Requests</h2>
+        <form id="requestForm" class="form-inline">
+          <input id="reqStudentId" placeholder="Student ID" required />
+          <button id="createRequest" class="btn">Create Request</button>
+        </form>
+        <div id="requestsList">Loading...</div>
+      </div>
+
+  <!-- Generate -->
+<div id="tab-generate" class="tab hidden">
+  <h2>Generate Transcript</h2>
+  <form id="generateForm" class="form-inline">
+    <input id="generateMatric" placeholder="Student Matric No" required />
+    <button id="generateBtn" class="btn primary">Generate & Download</button>
+  </form>
+  <div id="generateResult" class="muted"></div>
+</div>
+
+</section>
+  </main>
+
+  <div id="toastContainer" class="toast-container"></div>
+
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/admin.js"></script>
+  <script>
+    // initialize admin UI
+    (function init(){
+      if (!authGetUser()) { location = 'login.html'; return; }
+      adminInit();
+    })();
+  </script>
+</body>
+</html>
